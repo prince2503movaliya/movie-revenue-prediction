@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BoxOffice AI Predictor</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a, #1e293b);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .predict-card {
+            border-radius: 16px;
+            border: none;
+        }
+
+        .title {
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .subtitle {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .form-control,
+        .form-select {
+            border-radius: 8px;
+            padding: 10px;
+        }
+
+        .btn-predict {
+            background: #6366f1;
+            border: none;
+            border-radius: 8px;
+            padding: 10px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn-predict:hover {
+            background: #4f46e5;
+        }
+
+        .logo {
+            font-size: 26px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="row justify-content-center">
+
+            <div class="col-lg-5 col-md-7">
+
+                <div class="card shadow-lg p-4 predict-card">
+
+                    <div class="text-center mb-3">
+                        <div class="logo">🎬</div>
+                        <h4 class="title">BoxOffice Predictor</h4>
+                        <p class="subtitle">
+                            AI powered worldwide movie revenue prediction
+                        </p>
+                    </div>
+
+                    <form action="/predict" method="POST">
+
+                        <div class="mb-3">
+                            <label class="form-label">Budget</label>
+                            <input type="number" name="budget" class="form-control"
+                                placeholder="150000000" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Opening Revenue</label>
+                            <input type="number" name="opening" class="form-control"
+                                placeholder="50000000" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Opening Theaters</label>
+                            <input type="number" name="theaters" class="form-control"
+                                placeholder="3500" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Release Days</label>
+                            <input type="number" name="days" class="form-control"
+                                placeholder="90" required>
+                        </div>
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Genre</label>
+                                <select name="genre" class="form-select">
+                                    <option>Action</option>
+                                    <option>Animation</option>
+                                    <option>Comedy</option>
+                                    <option>Drama</option>
+                                    <option>Horror</option>
+                                    <option>Thriller</option>
+                                </select>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">MPAA Rating</label>
+                                <select name="mpaa" class="form-select">
+                                    <option>G</option>
+                                    <option>PG</option>
+                                    <option>PG-13</option>
+                                    <option>R</option>
+                                    <option>NC-17</option>
+                                </select>
+                            </div>
+
+                        </div>
+
+                        <div class="d-grid mt-2">
+                            <button class="btn btn-predict">
+                                Predict Revenue
+                            </button>
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</body>
+
+</html>
